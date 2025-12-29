@@ -1,0 +1,2767 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - EduLearn Pro</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #000000;
+            overflow-x: hidden;
+            box-sizing: border-box;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Matrix Rain Effect */
+        #matrixCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -4;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* Glitch Background */
+        .glitch-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            opacity: 0.1;
+            pointer-events: none;
+            background: 
+                linear-gradient(45deg, transparent 49%, rgba(76, 175, 80, 0.1) 50%, transparent 51%),
+                linear-gradient(-45deg, transparent 49%, rgba(76, 175, 80, 0.1) 50%, transparent 51%);
+            background-size: 50px 50px;
+            animation: glitchScan 8s linear infinite;
+        }
+
+        @keyframes glitchScan {
+            0% {
+                background-position: 0 0;
+                transform: translate(0, 0);
+            }
+            10% {
+                transform: translate(2px, 1px);
+            }
+            20% {
+                transform: translate(-1px, -2px);
+            }
+            30% {
+                transform: translate(1px, 2px);
+            }
+            40% {
+                transform: translate(-2px, -1px);
+            }
+            50% {
+                transform: translate(0, 0);
+                filter: hue-rotate(90deg);
+            }
+            100% {
+                background-position: 100px 100px;
+                transform: translate(0, 0);
+            }
+        }
+
+        /* Cyberpunk Background */
+        .cyberpunk-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.15;
+            pointer-events: none;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(76, 175, 80, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 255, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 0, 255, 0.2) 0%, transparent 50%);
+            filter: blur(40px);
+            animation: cyberpunkPulse 10s ease-in-out infinite;
+        }
+
+        @keyframes cyberpunkPulse {
+            0%, 100% {
+                opacity: 0.1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.2;
+                transform: scale(1.05);
+            }
+        }
+
+        /* Neon Glow Background */
+        .neon-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.2;
+            pointer-events: none;
+            background: 
+                radial-gradient(circle at 50% 0%, rgba(76, 175, 80, 0.8), transparent 50%),
+                radial-gradient(circle at 0% 50%, rgba(0, 255, 255, 0.6), transparent 50%),
+                radial-gradient(circle at 100% 50%, rgba(255, 0, 255, 0.6), transparent 50%),
+                radial-gradient(circle at 50% 100%, rgba(255, 255, 0, 0.4), transparent 50%);
+            animation: neonPulse 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes neonPulse {
+            from {
+                filter: hue-rotate(0deg) brightness(1);
+            }
+            to {
+                filter: hue-rotate(90deg) brightness(1.2);
+            }
+        }
+
+        /* Aurora Gradient Animation */
+        .aurora-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -5;
+            opacity: 0.3;
+            pointer-events: none;
+            background: linear-gradient(
+                45deg,
+                #e8f5e9 0%,
+                #c8e6c9 25%,
+                #a5d6a7 50%,
+                #81c784 75%,
+                #66bb6a 100%
+            );
+            background-size: 400% 400%;
+            animation: auroraWave 20s ease infinite;
+        }
+
+        @keyframes auroraWave {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Light Ray Animation */
+        .light-rays {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -6;
+            opacity: 0.2;
+            pointer-events: none;
+            background: 
+                linear-gradient(90deg, transparent 40%, rgba(255, 255, 255, 0.1) 50%, transparent 60%),
+                linear-gradient(45deg, transparent 40%, rgba(76, 175, 80, 0.1) 50%, transparent 60%),
+                linear-gradient(-45deg, transparent 40%, rgba(76, 175, 80, 0.1) 50%, transparent 60%);
+            background-size: 200% 200%;
+            animation: lightRayMove 15s linear infinite;
+        }
+
+        @keyframes lightRayMove {
+            0% {
+                background-position: 0% 0%;
+                transform: rotate(0deg);
+            }
+            50% {
+                background-position: 100% 100%;
+                transform: rotate(180deg);
+            }
+            100% {
+                background-position: 0% 0%;
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Main Content Background */
+        .content-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -7;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9, #a5d6a7);
+            animation: gradientShift 15s ease infinite;
+            background-size: 400% 400%;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        /* Enhanced Section Styles */
+        section {
+            width: 100%;
+            min-height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 5%;
+            z-index: 2;
+        }
+
+        .section-content {
+            max-width: 1400px;
+            width: 100%;
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Enhanced Animated Container */
+        .animated-container {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.5s ease;
+            animation: floatContainer 6s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes floatContainer {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animated-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border-color: #4caf50;
+        }
+
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(76, 175, 80, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 5%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu li {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffffff;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            cursor: pointer;
+        }
+
+        .dropdown-arrow {
+            font-size: 0.7rem;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown:hover .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(76, 175, 80, 0.98);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            min-width: 180px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            list-style: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li {
+            list-style: none;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.7rem 1.2rem;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-menu a::after {
+            display: none;
+        }
+
+        .dropdown-menu a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding-left: 1.5rem;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: #ffffff !important;
+            cursor: pointer;
+            z-index: 1200;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        /* Hero Background Slideshow */
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-bg-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 2s ease-in-out, transform 20s ease-in-out;
+            transform: scale(1);
+        }
+
+        .hero-bg-slide.active {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .hero-bg-slide.next {
+            opacity: 0;
+            transform: scale(1.1);
+        }
+
+        /* Hero overlay for better text readability */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(76, 175, 80, 0.3) 0%,
+                rgba(56, 142, 60, 0.2) 50%,
+                rgba(76, 175, 80, 0.3) 100%
+            );
+            z-index: 1;
+            animation: overlayPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes overlayPulse {
+            0%, 100% { 
+                background: linear-gradient(
+                    135deg,
+                    rgba(76, 175, 80, 0.3) 0%,
+                    rgba(56, 142, 60, 0.2) 50%,
+                    rgba(76, 175, 80, 0.3) 100%
+                );
+            }
+            50% { 
+                background: linear-gradient(
+                    135deg,
+                    rgba(76, 175, 80, 0.4) 0%,
+                    rgba(56, 142, 60, 0.3) 50%,
+                    rgba(76, 175, 80, 0.4) 100%
+                );
+            }
+        }
+
+        /* Animated particles overlay */
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: floatParticle 15s linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .hero-section::before {
+            display: none; /* Remove the old overlay */
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 3;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            animation: contentFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes contentFloat {
+            0%, 100% { 
+                transform: translateY(0) scale(1);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            }
+            50% { 
+                transform: translateY(-10px) scale(1.02);
+                box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+            }
+        }
+
+        /* Background slide indicators */
+        .hero-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 4;
+        }
+
+        .hero-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .hero-indicator.active {
+            background: rgba(76, 175, 80, 0.9);
+            transform: scale(1.2);
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.6);
+        }
+
+        .hero-logo {
+            height: 120px;
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #ffffff;
+            animation: slideInLeft 1s ease-out, titleGlow 3s ease-in-out infinite alternate;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes titleGlow {
+            0% {
+                text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 255, 255, 0.3);
+            }
+            100% {
+                text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 255, 255, 0.5), 0 0 60px rgba(76, 175, 80, 0.3);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #f0f0f0;
+            margin-bottom: 2rem;
+            animation: slideInRight 1s ease-out 0.2s both, subtitlePulse 4s ease-in-out infinite;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes subtitlePulse {
+            0%, 100% {
+                opacity: 0.9;
+                transform: translateY(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-2px);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-buttons .btn {
+            animation: buttonFloat 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        .hero-buttons .btn:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .hero-buttons .btn:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .hero-buttons .btn:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        @keyframes buttonFloat {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-5px) scale(1.02);
+            }
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4caf50, #388e3c);
+            color: #ffffff;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.4);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(76, 175, 80, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.8);
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4caf50, #388e3c);
+            color: #ffffff;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.4);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #000000;
+            border: 2px solid #4caf50;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(76, 175, 80, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.4);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            color: #4caf50;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .scroll-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(76, 175, 80, 0.3);
+            border: 2px solid #4caf50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-indicator:hover .scroll-arrow {
+            background: rgba(76, 175, 80, 0.5);
+            transform: scale(1.1);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Sliding Section */
+        .sliding-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .slider {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            transition: transform 1s ease-in-out;
+        }
+
+        .slide {
+            width: 33.333%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            max-width: 600px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .slide h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: slideInDown 1s ease-out;
+        }
+
+        .slide p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        .slide-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            animation: zoomInOut 15s infinite alternate;
+        }
+
+        @keyframes zoomInOut {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(76, 175, 80, 0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-dot.active {
+            background: #4caf50;
+            transform: scale(1.2);
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.8);
+        }
+
+        /* Featured Courses Section */
+        .courses-section {
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #000000;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #333333;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .course-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: floatContainer 8s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(76, 175, 80, 0.4);
+            border-color: #4caf50;
+        }
+
+        .course-image-container {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .course-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .course-card:hover .course-image {
+            transform: scale(1.1);
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(135deg, #4caf50, #388e3c);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .course-info {
+            padding: 1.5rem;
+        }
+
+        .course-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #000000;
+        }
+
+        .course-instructor {
+            color: #4caf50;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .course-features {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            background: rgba(76, 175, 80, 0.15);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #4caf50;
+        }
+
+        .course-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4caf50;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(76, 175, 80, 0.3);
+        }
+
+        /* Center Enroll Now buttons in course cards */
+        .course-info .btn {
+            display: block;
+            width: 100%;
+            max-width: 200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Premium Learning Section */
+        .premium-section {
+            position: relative;
+        }
+
+        .premium-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .premium-image-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            animation: floatContainer 7s ease-in-out infinite;
+        }
+
+        .premium-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .premium-image-container:hover .premium-image {
+            transform: scale(1.05);
+        }
+
+        .premium-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #000000;
+        }
+
+        .premium-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333333;
+            margin-bottom: 1rem;
+        }
+
+        .premium-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .premium-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .premium-feature-icon {
+            font-size: 2rem;
+            color: #4caf50;
+            text-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+        }
+
+        .premium-feature-text {
+            font-size: 1rem;
+            color: #333333;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            position: relative;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: floatContainer 9s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-image {
+            filter: brightness(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .gallery-overlay p {
+            color: #a5d6a7;
+            font-size: 0.9rem;
+        }
+
+        /* Services Section */
+        .services-section {
+            position: relative;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            transition: all 0.3s ease;
+            animation: floatContainer 10s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(76, 175, 80, 0.4);
+            border-color: #4caf50;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #4caf50;
+            text-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #000000;
+        }
+
+        .service-description {
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        .testimonials-section {
+            position: relative;
+        }
+
+        .testimonials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            transition: all 0.3s ease;
+            animation: floatContainer 11s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.4);
+            border-color: #4caf50;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333333;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #4caf50;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .author-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+            color: #000000;
+        }
+
+        .author-info p {
+            color: #4caf50;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(76, 175, 80, 0.95);
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-section p, .footer-section a {
+            color: #e0e0e0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 5px 15px rgba(255, 255, 255, 0.5));
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 60%;
+            background: rgba(255, 255, 255, 0.15);
+            border: 0px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: #ffffff;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+        }
+
+        /* Text Animation */
+        .sliding-text {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .sliding-text span {
+            display: inline-block;
+            animation: slideIn 0.5s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Slide-up Animation for Student Success Stories */
+        .slideup-animation {
+            animation: slideUpFade 0.8s ease-out forwards;
+        }
+
+        @keyframes slideUpFade {
+            0% {
+                opacity: 0;
+                transform: translateY(60px) scale(0.9);
+            }
+            60% {
+                opacity: 0.8;
+                transform: translateY(-10px) scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .testimonial-card.animate {
+            animation: gentleBounce 0.6s ease-in-out;
+        }
+
+        @keyframes gentleBounce {
+            0% { 
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(76, 175, 80, 0.2);
+            }
+            50% { 
+                transform: scale(1.03);
+                box-shadow: 0 15px 40px rgba(76, 175, 80, 0.3);
+            }
+            100% { 
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(76, 175, 80, 0.2);
+            }
+        }
+
+        @keyframes rotateCard {
+            0% {
+                transform: rotateY(0deg);
+            }
+            50% {
+                transform: rotateY(90deg);
+            }
+            100% {
+                transform: rotateY(0deg);
+            }
+        }
+
+        /* Flip Animation for Our Learning Services */
+        .flip-animation {
+            animation: flipIn 1s ease-out;
+        }
+
+        @keyframes flipIn {
+            from {
+                opacity: 0;
+                transform: rotateX(-90deg);
+            }
+            to {
+                opacity: 1;
+                transform: rotateX(0deg);
+            }
+        }
+
+        .service-card.animate {
+            animation: flipCard 0.6s ease-in-out;
+        }
+
+        @keyframes flipCard {
+            0% {
+                transform: rotateX(0deg);
+            }
+            50% {
+                transform: rotateX(180deg);
+            }
+            100% {
+                transform: rotateX(0deg);
+            }
+        }
+
+        /* Dropdown Animation for Learning Experience */
+        .dropdown-animation {
+            animation: dropDown 1s ease-out;
+        }
+
+        @keyframes dropDown {
+            from {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gallery-item.animate {
+            animation: dropDownItem 0.5s ease-out;
+        }
+
+        @keyframes dropDownItem {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Enhanced animation effects */
+        .testimonials-section .testimonial-card {
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+
+        .services-section .service-card {
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-section .gallery-item {
+            transition: transform 0.3s ease;
+        }
+
+        /* Animation states */
+        .testimonials-section .testimonial-card:not(.slideup-animation) {
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+        }
+
+        .services-section .service-card:not(.flip-animation) {
+            opacity: 0;
+            transform: rotateX(-90deg);
+        }
+
+        .gallery-section .gallery-item:not(.dropdown-animation) {
+            opacity: 0;
+            transform: translateY(-100px);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-content {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+
+            .hero-indicators {
+                bottom: 20px;
+                gap: 8px;
+            }
+
+            .hero-indicator {
+                width: 10px;
+                height: 10px;
+            }
+
+            .particle {
+                width: 3px;
+                height: 3px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                height: 100vh;
+                background: rgba(76, 175, 80, 0.98);
+                flex-direction: column;
+                padding: 5rem 2rem;
+                transition: right 0.3s ease;
+                border-left: 1px solid rgba(255, 255, 255, 0.1);
+                z-index: 1100;
+                align-items: flex-start;
+                gap: 0;
+                overflow-y: auto;
+            }
+
+            .nav-menu li {
+                width: 100%;
+                display: block;
+            }
+
+            .nav-menu a {
+                display: block;
+                width: 100%;
+                padding: 0.75rem 0;
+                text-align: left;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            /* Mobile Dropdown Styles */
+            .dropdown {
+                width: 100%;
+            }
+
+            .dropdown-toggle {
+                width: 100%;
+                justify-content: space-between;
+                padding: 0.75rem 0;
+            }
+
+            .dropdown-menu {
+                position: static;
+                opacity: 0;
+                visibility: hidden;
+                max-height: 0;
+                overflow: hidden;
+                transform: none;
+                transition: all 0.3s ease;
+                background: rgba(255, 255, 255, 0.15);
+                border: none;
+                border-radius: 8px;
+                margin-top: 0.5rem;
+                margin-bottom: 0.5rem;
+                padding: 0;
+                box-shadow: none;
+            }
+
+            .dropdown.active .dropdown-menu {
+                opacity: 1;
+                visibility: visible;
+                max-height: 200px;
+                padding: 0.5rem 0;
+            }
+
+            .dropdown-menu li {
+                width: 100%;
+            }
+
+            .dropdown-menu a {
+                padding: 0.8rem 1.5rem;
+                display: block;
+                width: 100%;
+            }
+
+            .dropdown.active .dropdown-arrow {
+                transform: rotate(180deg);
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-logo {
+                height: 80px;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Center course cards in mobile */
+            .course-card {
+                margin: 0 auto;
+                max-width: 400px;
+            }
+
+            .course-info {
+                text-align: center;
+            }
+
+            .course-features {
+                justify-content: center;
+            }
+
+            .course-card .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .premium-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Slider adjustments for mobile */
+            .slider-container {
+                height: 400px;
+            }
+
+            .slide h2 {
+                font-size: 1.8rem;
+            }
+
+            .slide p {
+                font-size: 1rem;
+            }
+
+            /* Center footer content in mobile */
+            .footer-content {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                text-align: center;
+            }
+
+            .footer-section {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-logo {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .footer-links {
+                text-align: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            .newsletter-form {
+                justify-content: center;
+            }
+            /* Center CTA buttons on mobile */
+            .hero-buttons .btn,
+            .course-card .btn {
+                width: 100%;
+                max-width: 320px;
+                margin-left: auto;
+                margin-right: auto;
+                display: flex;
+                justify-content: center;
+            }
+            /* Center Enroll Now button in premium section */
+            .premium-text .btn {
+                width: 100%;
+                max-width: 320px;
+                margin-left: auto;
+                margin-right: auto;
+                display: flex;
+                justify-content: center;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <style>
+    @media (max-width: 768px) {
+      .nav-menu {
+        height: 100vh;
+        width: 80%;
+        padding: 4rem 1.5rem;
+        gap: 0;
+      }
+      .nav-menu li { margin: 0; }
+      .nav-menu a { padding: 0.75rem 0; text-align: left; }
+      .dropdown-toggle { padding: 0.75rem 0; }
+      .dropdown-menu a { padding: 0.6rem 1rem; }
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+    <!-- Background Layers -->
+    <div class="content-bg"></div>
+    <div class="aurora-bg"></div>
+    <div class="light-rays"></div>
+    <canvas id="matrixCanvas"></canvas>
+    <div class="neon-bg"></div>
+    <div class="cyberpunk-bg"></div>
+    <div class="glitch-bg"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="images/logo.webp" alt="EduLearn Pro Logo" class="logo" onerror="this.style.display='none'">
+                </a>
+            </div>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li class="dropdown">
+                        <a href="index.html" class="dropdown-toggle">Home<span class="dropdown-arrow">▼</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="home2.html">Home page2</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="Courses.html">Courses</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="login.html">Login/Signup</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-toggle" id="mobileToggle">☰</button>
+        </div>
+    </header>
+
+    <!-- Section 1: Hero -->
+    <section class="hero-section">
+        <!-- Background Slideshow -->
+        <div class="hero-background" id="heroBackground">
+            <div class="hero-bg-slide active" style="background-image: url('images/1.webp')"></div>
+            <div class="hero-bg-slide" style="background-image: url('images/2.webp')"></div>
+            <div class="hero-bg-slide" style="background-image: url('images/3.webp')"></div>
+            <div class="hero-bg-slide" style="background-image: url('images/4.webp')"></div>
+            <div class="hero-bg-slide" style="background-image: url('images/5.webp')"></div>
+            <div class="hero-bg-slide" style="background-image: url('images/6.webp')"></div>
+            <div class="hero-bg-slide" style="background-image: url('images/7.webp')"></div>
+            <div class="hero-bg-slide" style="background-image: url('images/8.webp')"></div>
+            <div class="hero-bg-slide" style="background-image: url('images/9.webp')"></div>
+            <div class="hero-bg-slide" style="background-image: url('images/10.webp')"></div>
+        </div>
+        
+        <!-- Overlay -->
+        <div class="hero-overlay"></div>
+        
+        <!-- Animated Particles -->
+        <div class="hero-particles" id="heroParticles"></div>
+        
+        <!-- Content -->
+        <div class="section-content">
+            <div class="hero-content">
+                <h1 class="hero-title sliding-text" id="heroTitle">Unlock Your Potential</h1>
+                <p class="hero-subtitle sliding-text" id="heroSubtitle">Master new skills with our expert-led online courses</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="ctaButton">Explore Courses</button>
+                    <a href="about.html" class="btn btn-secondary">Learn More</a>
+                    <a href="courses.html" class="btn btn-secondary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Background Indicators -->
+        <div class="hero-indicators" id="heroIndicators">
+            <div class="hero-indicator active" data-slide="0"></div>
+            <div class="hero-indicator" data-slide="1"></div>
+            <div class="hero-indicator" data-slide="2"></div>
+            <div class="hero-indicator" data-slide="3"></div>
+            <div class="hero-indicator" data-slide="4"></div>
+            <div class="hero-indicator" data-slide="5"></div>
+            <div class="hero-indicator" data-slide="6"></div>
+            <div class="hero-indicator" data-slide="7"></div>
+            <div class="hero-indicator" data-slide="8"></div>
+            <div class="hero-indicator" data-slide="9"></div>
+        </div>
+    </section>
+
+    <!-- Section 2: Sliding Section -->
+    <section class="sliding-section">
+        <div class="section-content">
+            <h2 class="section-title sliding-text">Our Learning Approach</h2>
+            <p class="section-subtitle sliding-text">Discover how our innovative teaching methods transform education</p>
+            
+            <div class="slider-container">
+                <div class="slider" id="slider">
+                    <div class="slide">
+                        <img src="/images/2.webp" alt="Interactive Learning" class="slide-image" onerror="this.style.display='none'">
+                        <div class="slide-content">
+                            <h2>Interactive Learning Experience</h2>
+                            <p>Engage with dynamic content, interactive quizzes, and real-time feedback that adapts to your learning pace. Our platform makes education an immersive journey.</p>
+                            <a href="courses.html" class="btn btn-primary">Explore Interactive Courses</a>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="images/1.webp" alt="Expert Instructors" class="slide-image" onerror="this.style.display='none'">
+                        <div class="slide-content">
+                            <h2>Learn from Industry Experts</h2>
+                            <p>Our instructors are seasoned professionals who bring real-world experience into the classroom. Benefit from their insights and practical knowledge.</p>
+                            <a href="courses.html" class="btn btn-primary">Meet Our Instructors</a>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="images/10.webp" alt="Career Advancement" class="slide-image" onerror="this.style.display='none'">
+                        <div class="slide-content">
+                            <h2>Career-Focused Curriculum</h2>
+                            <p>Our courses are designed with employability in mind. Gain the skills that employers are looking for and advance your career with confidence.</p>
+                            <a href="courses.html" class="btn btn-primary">View Career Paths</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slider-controls">
+                <div class="slider-dot active" data-slide="0"></div>
+                <div class="slider-dot" data-slide="1"></div>
+                <div class="slider-dot" data-slide="2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Featured Courses -->
+    <section class="courses-section">
+        <div class="section-content">
+            <h2 class="section-title sliding-text">Featured Courses</h2>
+            <p class="section-subtitle sliding-text">Discover our most popular and highly-rated courses</p>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-image-container">
+                        <img src="images/1.webp" alt="Course" class="course-image" onerror="this.style.display='none'">
+                        <div class="course-badge">
+                            Bestseller
+                        </div>
+                    </div>
+                    <div class="course-info">
+                        <h3 class="course-title">Full Stack Web Development</h3>
+                        <p class="course-instructor">👨‍🏫 By John Smith</p>
+                        <div class="course-features">
+                            <span class="feature">12 Weeks</span>
+                            <span class="feature">Beginner</span>
+                            <span class="feature">Certificate</span>
+                        </div>
+                        <div class="course-price">
+                            $199
+                        </div>
+                        <a href="home2.html" class="btn btn-primary">Enroll Now</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-image-container">
+                        <img src="images/2.webp" alt="Course" class="course-image" onerror="this.style.display='none'">
+                        <div class="course-badge">
+                            New
+                        </div>
+                    </div>
+                    <div class="course-info">
+                        <h3 class="course-title">Data Science & Machine Learning</h3>
+                        <p class="course-instructor">👩‍🏫 By Sarah Johnson</p>
+                        <div class="course-features">
+                            <span class="feature">16 Weeks</span>
+                            <span class="feature">Intermediate</span>
+                            <span class="feature">Certificate</span>
+                        </div>
+                        <div class="course-price">
+                            $249
+                        </div>
+                        <a href="home2.html" class="btn btn-primary">Enroll Now</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-image-container">
+                        <img src="images/3.webp" alt="Course" class="course-image" onerror="this.style.display='none'">
+                        <div class="course-badge">
+                            Popular
+                        </div>
+                    </div>
+                    <div class="course-info">
+                        <h3 class="course-title">Digital Marketing Mastery</h3>
+                        <p class="course-instructor">👨‍🏫 By Michael Chen</p>
+                        <div class="course-features">
+                            <span class="feature">10 Weeks</span>
+                            <span class="feature">All Levels</span>
+                            <span class="feature">Certificate</span>
+                        </div>
+                        <div class="course-price">
+                            $179
+                        </div>
+                        <a href="home2.html" class="btn btn-primary">Enroll Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Premium Learning -->
+    <section class="premium-section">
+        <div class="section-content">
+            <div class="premium-grid">
+                <div class="premium-image-container">
+                    <img src="images/4.webp" alt="Premium Learning" class="premium-image" onerror="this.style.display='none'">
+                </div>
+                <div class="premium-text">
+                    <h2 class="sliding-text">Experience Premium Learning</h2>
+                    <p class="sliding-text">Step into a world where education meets innovation. Our curated collection of courses represents the pinnacle of online learning.</p>
+                    <p class="sliding-text">From cutting-edge curriculum to expert instructors, each course is meticulously designed to exceed the expectations of the most ambitious learners.</p>
+                    <div class="premium-features">
+                        <div class="premium-feature-item">
+                            <span class="premium-feature-icon">🏆</span>
+                            <span class="premium-feature-text">Expert Instructors</span>
+                        </div>
+                        <div class="premium-feature-item">
+                            <span class="premium-feature-icon">🌟</span>
+                            <span class="premium-feature-text">Hands-on Projects</span>
+                        </div>
+                        <div class="premium-feature-item">
+                            <span class="premium-feature-icon">🔒</span>
+                            <span class="premium-feature-text">Lifetime Access</span>
+                        </div>
+                        <div class="premium-feature-item">
+                            <span class="premium-feature-icon">💎</span>
+                            <span class="premium-feature-text">Career Support</span>
+                        </div>
+                    </div>
+                    <a href="courses.html" class="btn btn-primary" style="margin-top: 2rem;">Start Learning</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Services -->
+    <section class="services-section">
+        <div class="section-content">
+            <h2 class="section-title sliding-text">Our Learning Services</h2>
+            <p class="section-subtitle sliding-text">Comprehensive educational solutions tailored to your needs</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📚</div>
+                    <h3 class="service-title">Course Library</h3>
+                    <p class="service-description">Access hundreds of courses across various domains with our extensive learning library.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👨‍💼</div>
+                    <h3 class="service-title">Career Coaching</h3>
+                    <p class="service-description">Get personalized career guidance and mentorship from industry professionals.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🤝</div>
+                    <h3 class="service-title">Community Support</h3>
+                    <p class="service-description">Join our vibrant learning community for peer support and networking opportunities.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3 class="service-title">Mobile Learning</h3>
+                    <p class="service-description">Learn on the go with our mobile-friendly platform and downloadable content.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Testimonials -->
+    <section class="testimonials-section">
+        <div class="section-content">
+            <h2 class="section-title sliding-text">Student Success Stories</h2>
+            <p class="section-subtitle sliding-text">What our students say about their learning experience</p>
+            <div class="testimonials-container">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The Full Stack Web Development course completely transformed my career. I went from knowing nothing about coding to landing a job as a junior developer in just 3 months. The hands-on projects were incredibly valuable!"</p>
+                    <div class="testimonial-author">
+                        <img src="images/client1.webp" alt="Student" class="author-avatar" onerror="this.style.display='none'">
+                        <div class="author-info">
+                            <h4>Alex Rodriguez</h4>
+                            <p>Web Developer, TechCorp</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"As a marketing professional, I've taken many courses, but none compare to the Digital Marketing Mastery program. The instructors were industry experts, and the practical assignments helped me implement strategies that doubled our conversion rates."</p>
+                    <div class="testimonial-author">
+                        <img src="images/client2.webp" alt="Student" class="author-avatar" onerror="this.style.display='none'">
+                        <div class="author-info">
+                            <h4>Priya Sharma</h4>
+                            <p>Marketing Director, GrowthLab</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The Data Science course was exactly what I needed to transition into the tech industry. The curriculum was comprehensive, the instructors were supportive, and the career services helped me prepare for interviews. I'm now working as a data analyst!"</p>
+                    <div class="testimonial-author">
+                        <img src="images/client3.webp" alt="Student" class="author-avatar" onerror="this.style.display='none'">
+                        <div class="author-info">
+                            <h4>David Kim</h4>
+                            <p>Data Analyst, DataInsights</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Learning Gallery -->
+    <section class="gallery-section">
+        <div class="section-content">
+            <h2 class="section-title sliding-text">Learning Experience</h2>
+            <p class="section-subtitle sliding-text">Immerse yourself in our interactive learning environment</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/5.webp" alt="Learning" class="gallery-image" onerror="this.style.display='none'">
+                    <div class="gallery-overlay">
+                        <h3>Interactive Lessons</h3>
+                        <p>Engaging Content</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/6.webp" alt="Learning" class="gallery-image" onerror="this.style.display='none'">
+                    <div class="gallery-overlay">
+                        <h3>Live Sessions</h3>
+                        <p>Real-time Learning</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/7.webp" alt="Learning" class="gallery-image" onerror="this.style.display='none'">
+                    <div class="gallery-overlay">
+                        <h3>Project Work</h3>
+                        <p>Hands-on Experience</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/8.webp" alt="Learning" class="gallery-image" onerror="this.style.display='none'">
+                    <div class="gallery-overlay">
+                        <h3>Peer Collaboration</h3>
+                        <p>Community Learning</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/9.webp" alt="Learning" class="gallery-image" onerror="this.style.display='none'">
+                    <div class="gallery-overlay">
+                        <h3>Expert Instructors</h3>
+                        <p>Industry Professionals</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/10.webp" alt="Learning" class="gallery-image" onerror="this.style.display='none'">
+                    <div class="gallery-overlay">
+                        <h3>Career Support</h3>
+                        <p>Job Placement Assistance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <a href="index.html">
+                    <img src="images/logo.webp" alt="Logo" class="footer-logo" onerror="this.style.display='none'">
+                </a>
+                <p>Your trusted partner in online education. We deliver excellence in every course and exceed expectations with personalized learning experiences.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 12.713l-11.985-9.713h23.971l-11.986 9.713zm-5.425-1.822l-6.575-5.329v12.501l6.575-7.172zm10.85 0l6.575 7.172v-12.501l-6.575 5.329zm-1.557 1.261l-3.868 3.135-3.868-3.135-8.11 8.848h23.956l-8.11-8.848z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="blog.html">Blog</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="login.html">Login/Signup</a>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <a href="404-1.html">Web Development</a>
+                <a href="404-1.html">Data Science</a>
+                <a href="404-1.html">Digital Marketing</a>
+                <a href="404-1.html">Business</a>
+                <a href="404-1.html">Design</a>
+                <a href="404-1.html">Photography</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📧 info@edulearnpro.com</p>
+                <p>📱 +91 9876543210</p>
+                <p>📍 EduLearn Campus, Bangalore<br>
+                Karnataka, India</p>
+                <p>🕒 Mon-Fri: 9AM - 6PM<br>
+                Sat-Sun: 10AM - 4PM</p>
+            </div>
+            <div class="footer-section">
+                <h3>Location</h3>
+                <div class="map-container" style="width:100%;max-width:420px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.2)">
+                    <iframe class="map-frame" src="https://www.google.com/maps?q=Stackly&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:220px;border:0"></iframe>
+                </div>
+                <a href="https://maps.app.goo.gl/Vf1UaSUQKnCSSc9b7" target="_blank" rel="noopener" style="display:inline-block;margin-top:0.5rem;color:#ffffff;text-decoration:underline">Open in Google Maps</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p id="footerCopyright">© 2024 EduLearn Pro. All rights reserved. | <a href="#" style="color: #ffffff;">Privacy Policy</a> | <a href="#" style="color: #ffffff;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Matrix Rain Effect
+        const matrixCanvas = document.getElementById('matrixCanvas');
+        const ctx = matrixCanvas.getContext('2d');
+
+        matrixCanvas.width = window.innerWidth;
+        matrixCanvas.height = window.innerHeight;
+
+        const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+        const matrixArray = matrix.split("");
+
+        const fontSize = 14;
+        const columns = matrixCanvas.width / fontSize;
+
+        const drops = [];
+        for(let x = 0; x < columns; x++) {
+            drops[x] = Math.floor(Math.random() * matrixCanvas.height / fontSize) * fontSize;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+            ctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+
+            ctx.fillStyle = '#4caf50';
+            ctx.font = fontSize + 'px monospace';
+
+            for(let i = 0; i < drops.length; i++) {
+                const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if(drops[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+
+                drops[i]++;
+            }
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Start Matrix Rain
+            setInterval(drawMatrix, 35);
+
+            // Initialize existing animations
+            initExistingAnimations();
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            matrixCanvas.width = window.innerWidth;
+            matrixCanvas.height = window.innerHeight;
+        });
+
+        // Initialize existing animations
+        function initExistingAnimations() {
+            // Text sliding animation
+            const slidingTexts = document.querySelectorAll('.sliding-text');
+            slidingTexts.forEach((text, index) => {
+                const words = text.textContent.split(' ');
+                text.innerHTML = '';
+                words.forEach((word, wordIndex) => {
+                    const span = document.createElement('span');
+                    span.textContent = word + ' ';
+                    span.style.animationDelay = `${(index * 0.1) + (wordIndex * 0.05)}s`;
+                    text.appendChild(span);
+                });
+            });
+
+            // Initialize slider
+            initSlider();
+            
+            // Initialize hero background slideshow
+            initHeroSlideshow();
+            
+            // Initialize hero particles
+            initHeroParticles();
+        }
+
+        // Hero Background Slideshow
+        function initHeroSlideshow() {
+            const slides = document.querySelectorAll('.hero-bg-slide');
+            const indicators = document.querySelectorAll('.hero-indicator');
+            let currentSlide = 0;
+            let slideInterval;
+
+            function goToSlide(slideIndex) {
+                // Remove active class from all slides and indicators
+                slides.forEach(slide => slide.classList.remove('active'));
+                indicators.forEach(indicator => indicator.classList.remove('active'));
+
+                // Add active class to current slide and indicator
+                slides[slideIndex].classList.add('active');
+                indicators[slideIndex].classList.add('active');
+
+                currentSlide = slideIndex;
+            }
+
+            function nextSlide() {
+                const nextIndex = (currentSlide + 1) % slides.length;
+                goToSlide(nextIndex);
+            }
+
+            function startSlideshow() {
+                slideInterval = setInterval(nextSlide, 4000); // Change slide every 4 seconds
+            }
+
+            function stopSlideshow() {
+                clearInterval(slideInterval);
+            }
+
+            // Add click event to indicators
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    stopSlideshow();
+                    goToSlide(index);
+                    startSlideshow();
+                });
+            });
+
+            // Pause slideshow on hover
+            const heroSection = document.querySelector('.hero-section');
+            heroSection.addEventListener('mouseenter', stopSlideshow);
+            heroSection.addEventListener('mouseleave', startSlideshow);
+
+            // Start the slideshow
+            startSlideshow();
+        }
+
+        // Hero Particles Animation
+        function initHeroParticles() {
+            const particlesContainer = document.getElementById('heroParticles');
+            const particleCount = 50;
+
+            function createParticle() {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random starting position
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                
+                // Random size
+                const size = Math.random() * 4 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                // Random opacity
+                particle.style.opacity = Math.random() * 0.6 + 0.2;
+                
+                particlesContainer.appendChild(particle);
+
+                // Remove particle after animation completes
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                    }
+                }, 25000);
+            }
+
+            // Create initial particles
+            for (let i = 0; i < particleCount; i++) {
+                setTimeout(() => createParticle(), i * 300);
+            }
+
+            // Continuously create new particles
+            setInterval(createParticle, 800);
+        }
+
+        // Slider functionality
+        function initSlider() {
+            const slider = document.getElementById('slider');
+            const dots = document.querySelectorAll('.slider-dot');
+            let currentSlide = 0;
+            const slideCount = 3;
+            let slideInterval;
+
+            function goToSlide(slideIndex) {
+                currentSlide = slideIndex;
+                slider.style.transform = `translateX(-${currentSlide * 33.333}%)`;
+                
+                dots.forEach((dot, index) => {
+                    if (index === currentSlide) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slideCount;
+                goToSlide(currentSlide);
+            }
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    clearInterval(slideInterval);
+                    goToSlide(index);
+                    startAutoSlide();
+                });
+            });
+
+            function startAutoSlide() {
+                slideInterval = setInterval(nextSlide, 5000);
+            }
+
+            goToSlide(0);
+            startAutoSlide();
+
+            const sliderContainer = document.querySelector('.slider-container');
+            sliderContainer.addEventListener('mouseenter', () => {
+                clearInterval(slideInterval);
+            });
+            sliderContainer.addEventListener('mouseleave', () => {
+                startAutoSlide();
+            });
+        }
+
+        const defaultConfig = {
+            hero_title: "Unlock Your Potential",
+            hero_subtitle: "Master new skills with our expert-led online courses",
+            cta_button_text: "Explore Courses",
+            about_title: "About Our Platform",
+            footer_copyright: "© 2024 EduLearn Pro. All rights reserved. | Privacy Policy | Terms of Service",
+            background_color: "#e8f5e9",
+            primary_color: "#4caf50",
+            secondary_color: "#2e7d32",
+            text_color: "#000000",
+            accent_color: "#4caf50",
+            font_family: "Segoe UI",
+            font_size: 16
+        };
+
+        async function onConfigChange(config) {
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseSize = config.font_size || defaultConfig.font_size;
+            const baseFontStack = 'Tahoma, Geneva, Verdana, sans-serif';
+
+            document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            document.body.style.fontSize = `${baseSize}px`;
+            document.body.style.color = config.text_color || defaultConfig.text_color;
+
+            const heroTitle = document.getElementById('heroTitle');
+            if (heroTitle) {
+                heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+                heroTitle.style.fontSize = `${baseSize * 2.5}px`;
+            }
+
+            const heroSubtitle = document.getElementById('heroSubtitle');
+            if (heroSubtitle) {
+                heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+                heroSubtitle.style.fontSize = `${baseSize * 0.9375}px`;
+            }
+
+            const ctaButton = document.getElementById('ctaButton');
+            if (ctaButton) {
+                ctaButton.textContent = config.cta_button_text || defaultConfig.cta_button_text;
+            }
+
+            const footerCopyright = document.getElementById('footerCopyright');
+            if (footerCopyright) {
+                footerCopyright.textContent = config.footer_copyright || defaultConfig.footer_copyright;
+            }
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            config.background_color = value;
+                            window.elementSdk.setConfig({ background_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.primary_color || defaultConfig.primary_color,
+                        set: (value) => {
+                            config.primary_color = value;
+                            window.elementSdk.setConfig({ primary_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.secondary_color || defaultConfig.secondary_color,
+                        set: (value) => {
+                            config.secondary_color = value;
+                            window.elementSdk.setConfig({ secondary_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            config.text_color = value;
+                            window.elementSdk.setConfig({ text_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.accent_color || defaultConfig.accent_color,
+                        set: (value) => {
+                            config.accent_color = value;
+                            window.elementSdk.setConfig({ accent_color: value });
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: {
+                    get: () => config.font_family || defaultConfig.font_family,
+                    set: (value) => {
+                        config.font_family = value;
+                        window.elementSdk.setConfig({ font_family: value });
+                    }
+                },
+                fontSizeable: {
+                    get: () => config.font_size || defaultConfig.font_size,
+                    set: (value) => {
+                        config.font_size = value;
+                        window.elementSdk.setConfig({ font_size: value });
+                    }
+                }
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["hero_title", config.hero_title || defaultConfig.hero_title],
+                ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                ["cta_button_text", config.cta_button_text || defaultConfig.cta_button_text],
+                ["about_title", config.about_title || defaultConfig.about_title],
+                ["footer_copyright", config.footer_copyright || defaultConfig.footer_copyright]
+            ]);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        // Smooth scroll to next section
+        function scrollToNext() {
+            const sections = document.querySelectorAll('section');
+            const currentScroll = window.pageYOffset;
+            
+            for (let section of sections) {
+                const sectionTop = section.offsetTop;
+                if (sectionTop > currentScroll + 100) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                    break;
+                }
+            }
+        }
+
+        // Mobile menu
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileToggle.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Dropdown toggle for mobile
+        document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    const dropdown = toggle.closest('.dropdown');
+                    dropdown.classList.toggle('active');
+                }
+            });
+        });
+
+        // Close mobile menu when clicking a non-dropdown link
+        document.querySelectorAll('.nav-menu a:not(.dropdown-toggle)').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileToggle.textContent = '☰';
+            });
+        });
+
+        // Animation Functions
+        function initSectionAnimations() {
+            // Intersection Observer for section animations
+            const observerOptions = {
+                threshold: 0.2,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const section = entry.target;
+                        
+                        // Student Success Stories - Slide-up Animation
+                        if (section.classList.contains('testimonials-section')) {
+                            animateTestimonials(section);
+                        }
+                        
+                        // Our Learning Services - Flip Animation
+                        if (section.classList.contains('services-section')) {
+                            animateServices(section);
+                        }
+                        
+                        // Learning Experience - Dropdown Animation
+                        if (section.classList.contains('gallery-section')) {
+                            animateGallery(section);
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+        }
+
+        // Slide-up Animation for Student Success Stories
+        function animateTestimonials(section) {
+            const testimonialCards = section.querySelectorAll('.testimonial-card');
+            
+            testimonialCards.forEach((card, index) => {
+                // Add a slight random delay for more natural feel
+                const baseDelay = index * 200;
+                const randomDelay = Math.random() * 100;
+                
+                setTimeout(() => {
+                    card.classList.add('slideup-animation');
+                    
+                    // Add gentle bounce effect on hover
+                    card.addEventListener('mouseenter', () => {
+                        if (!card.classList.contains('animate')) {
+                            card.classList.add('animate');
+                        }
+                    });
+                    
+                    card.addEventListener('mouseleave', () => {
+                        card.classList.remove('animate');
+                    });
+                    
+                    card.addEventListener('animationend', (e) => {
+                        if (e.animationName === 'gentleBounce') {
+                            card.classList.remove('animate');
+                        }
+                    });
+                }, baseDelay + randomDelay);
+            });
+        }
+
+        // Flip Animation for Our Learning Services
+        function animateServices(section) {
+            const serviceCards = section.querySelectorAll('.service-card');
+            
+            serviceCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('flip-animation');
+                    
+                    // Add hover effect for continuous flip
+                    card.addEventListener('mouseenter', () => {
+                        card.classList.add('animate');
+                    });
+                    
+                    card.addEventListener('animationend', () => {
+                        card.classList.remove('animate');
+                    });
+                }, index * 150);
+            });
+        }
+
+        // Dropdown Animation for Learning Experience
+        function animateGallery(section) {
+            const galleryItems = section.querySelectorAll('.gallery-item');
+            
+            galleryItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.classList.add('dropdown-animation');
+                    
+                    // Add hover effect for continuous dropdown
+                    item.addEventListener('mouseenter', () => {
+                        item.classList.add('animate');
+                    });
+                    
+                    item.addEventListener('animationend', () => {
+                        item.classList.remove('animate');
+                    });
+                }, index * 100);
+            });
+        }
+
+        // Initialize animations when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            initSectionAnimations();
+        });
+
+        // Redirect all buttons and footer links to 404 page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Redirect all buttons except dropdown toggles
+            document.querySelectorAll('.btn:not(.dropdown-toggle), button.btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.location.href = '404-1.html';
+                });
+            });
+
+            // Redirect social media links
+            document.querySelectorAll('.social-icon, .footer-social a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.location.href = '404-1.html';
+                });
+            });
+        });
+    </script>
+    <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a5169f6a3bf7fc8',t:'MTc2NDI0NDI4OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body>
+</html>
